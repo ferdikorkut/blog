@@ -75,8 +75,12 @@ Yeni bir oturumda kaldığımız yerden devam etmek için önce bu dosyayı oku.
       URL/route isimleri değişti. JSONPlaceholder API adresleri (`.../posts/...`) bu
       değişiklikten bağımsız, onlara dokunulmadı.
 
+- [x] Yukarıdaki isim/URL değişiklikleri commit edilip push edildi.
+- [x] `Home.jsx`'e "Blog yazılarını görmek için tıklayın" yazan, `/posts`'a giden bir
+      `Link` eklendi (`className="home-cta"` — CSS/tasarımı bilerek sonraya bırakıldı).
+      Commit edilip push edildi.
+
 ## Sıradaki Adım
 
-Henüz commit edilmemiş değişiklikler var. Kullanıcı `/posts` ve `/posts/:id` sayfalarını
-tarayıcıda deneyip onaylayınca commit/push yapılacak. Sonrasında muhtemel adaylar:
-CSS/görsel tasarım, ya da yeni bir özellik (kullanıcı belirleyecek).
+Kullanıcı belirleyecek — muhtemel adaylar: CSS/görsel tasarım (Home, Navigation, Footer,
+PostCard, PostDetail için hâlâ boş `.css` dosyaları var), ya da yeni bir özellik.
