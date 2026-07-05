@@ -4,7 +4,7 @@ import './Navigation.css'
 function Navigation() {
   return (
     <header>   
-      <NavLink to="/" className="logo">My Blog</NavLink>
+      <NavLink to="/" className="logo">React Blog</NavLink>
       <nav className="navigation">
       <NavLink to="/" end>
         Ana Sayfa
