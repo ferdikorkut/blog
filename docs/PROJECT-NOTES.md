@@ -26,16 +26,27 @@ Yeni bir oturumda kaldığımız yerden devam etmek için önce bu dosyayı oku.
 - [x] Proje tasarımı konuşuldu ve onaylandı (routing: react-router-dom, veri: JSONPlaceholder, stil: sade CSS).
 - [x] `src/pages/` altında boş Home.jsx, Blog.jsx, About.jsx, NotFound.jsx (+ .css) oluşturuldu.
 - [x] `src/components/` altında boş Navigation.jsx, Footer.jsx, PostCard.jsx (+ .css) oluşturuldu.
-- [ ] `react-router-dom` paketinin kurulumu (kullanıcı terminalde çalıştıracak).
-- [ ] `main.jsx` içine `BrowserRouter` eklenmesi.
-- [ ] `App.jsx` içine `Routes` / `Route` tanımlarının eklenmesi (Navigation + Footer ile birlikte).
-- [ ] `Navigation.jsx` içeriğinin yazılması (NavLink'ler).
-- [ ] `Footer.jsx` içeriğinin yazılması.
-- [ ] `Home.jsx`, `About.jsx`, `NotFound.jsx` içeriklerinin yazılması.
-- [ ] `PostCard.jsx` içeriğinin yazılması (props: title, body).
-- [ ] `Blog.jsx` içinde fetch + state + PostCard listeleme mantığının yazılması.
+- [x] `react-router-dom` paketinin kurulumu (kullanıcı terminalde çalıştırdı, `^7.18.1` kuruldu).
+- [x] `main.jsx` içine `BrowserRouter` eklendi (`App`'i sarmalıyor, `StrictMode` içinde).
+- [x] `App.jsx` içine `Routes` / `Route` tanımları eklendi (Navigation + Footer ile birlikte). Not: sayfalar hâlâ boş olduğu için tarayıcıda hata görünüyor, sonraki adımlarda düzelecek.
+- [x] `Home.jsx`, `About.jsx`, `NotFound.jsx` içerikleri yazıldı (statik metinler, NotFound `Link` ile ana sayfaya döner).
+- [x] `Blog.jsx` içeriği yazıldı — fetch + loading/error state, veri şimdilik PostCard'sız
+      doğrudan JSX içinde basılıyor (kullanıcının tercihi: önce çalıştır, sonra component'e böl).
+- [x] Tekrar eden kart JSX'i `PostCard.jsx`'e çıkarıldı (props: title, body), `Blog.jsx`
+      artık `PostCard` kullanıyor.
+- [x] `Navigation.jsx` içeriği yazıldı — Home/Blog/About için `NavLink` (`end` prop'u
+      sadece `/` için tam eşleşme sağlıyor). Not: ilk yazımda `className={({isActive}) => ...}`
+      fonksiyonu eklenmişti ama `react-router-dom` kaynak kodunda görüldüğü üzere `className`
+      fonksiyon değilse `active` class'ını zaten otomatik ekliyor — fonksiyon gereksizdi,
+      kaldırılıp sadeleştirildi.
+- [x] `Footer.jsx` içeriği yazıldı — basit telif metni, `new Date().getFullYear()` ile
+      yıl otomatik güncelleniyor. Bu, tüm sayfa/component iskeletinin tamamlandığı adım
+      (daha önce Footer boş olduğu için "does not provide an export named 'default'"
+      hatası alınmıştı, kök neden buydu — düzeldi).
 
 ## Sıradaki Adım
 
-`react-router-dom` paketinin ne işe yaradığını ve neden gerektiğini açıklayacağım,
-kullanıcı anlayıp onaylayınca kendisi `npm install react-router-dom` komutunu çalıştıracak.
+Tüm sayfalar (Home, Blog, About, NotFound) ve component'ler (Navigation, Footer,
+PostCard) dolu, routing uçtan uca çalışır durumda. Bundan sonraki adım kullanıcıyla
+birlikte belirlenecek — muhtemel adaylar: CSS dosyalarını doldurup görsel tasarım
+yapmak, ya da mevcut yapıyı gözden geçirip küçük iyileştirmeler yapmak.
