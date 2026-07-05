@@ -2,8 +2,9 @@ import { Routes, Route } from 'react-router-dom'
 import Navigation from './components/Navigation'
 import Footer from './components/Footer'
 import Home from './pages/Home'
-import Blog from './pages/Blog'
+import Posts from './pages/Posts'
 import About from './pages/About'
+import PostDetail from './pages/PostDetail'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -12,7 +13,8 @@ function App() {
       <Navigation />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/blog" element={<Blog />} />
+        <Route path="/posts" element={<Posts />} />
+        <Route path="/posts/:id" element={<PostDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

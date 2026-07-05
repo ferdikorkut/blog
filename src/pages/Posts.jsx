@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import PostCard from '../components/PostCard'
-import './Blog.css'
+import './Posts.css'
 
-function Blog() {
+function Posts() {
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -19,13 +19,15 @@ function Blog() {
   if (error) return <p>{error}</p>
 
   return (
-    <div className="blog">
+    <div className="posts">
       <h1>Blog Yazıları</h1>
+      <p className="post-count">Toplam {posts.length} yazı</p>
       {posts.map((post) => (
-        <PostCard key={post.id} title={post.title} body={post.body} />
+        <PostCard key={post.id} id={post.id} title={post.title} body={post.body} />
       ))}
+      
     </div>
   )
 }
 
-export default Blog
+export default Posts

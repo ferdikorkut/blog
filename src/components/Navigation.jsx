@@ -3,17 +3,21 @@ import './Navigation.css'
 
 function Navigation() {
   return (
-    <nav className="navigation">
+    <header>   
+      <NavLink to="/" className="logo">My Blog</NavLink>
+      <nav className="navigation">
       <NavLink to="/" end>
         Ana Sayfa
       </NavLink>
-      <NavLink to="/blog">
+      <NavLink to="/posts">
         Blog
       </NavLink>
       <NavLink to="/about">
         Hakkımızda
       </NavLink>
     </nav>
+    </header>
+
   )
 }
 
