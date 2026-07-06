@@ -33,14 +33,17 @@ function PostDetail() {
 
   return (
     <div className="post-detail">
-      <Link to="/posts">Blog'a dön</Link>
-      <h1>{post.title}</h1>
-      {author && (
-        <p className="post-author">
-          Yazar: {author.name} ({author.email})
-        </p>
-      )}
-      <p>{post.body}</p>
+      <Link to="/posts" className="back-link">← Blog'a dön</Link>
+
+      <div className="post-content">
+        <h1>{post.title}</h1>
+        {author && (
+          <p className="post-author">
+            Yazar: {author.name} ({author.email})
+          </p>
+        )}
+        <p>{post.body}</p>
+      </div>
 
       <section className="comments">
         <h2>Yorumlar ({comments.length})</h2>

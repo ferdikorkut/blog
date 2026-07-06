@@ -80,7 +80,76 @@ Yeni bir oturumda kaldığımız yerden devam etmek için önce bu dosyayı oku.
       `Link` eklendi (`className="home-cta"` — CSS/tasarımı bilerek sonraya bırakıldı).
       Commit edilip push edildi.
 
+- [x] Görsel tasarım için brainstorming yapıldı (superpowers:brainstorming skill'i ile) —
+      görsel companion'da renk paleti ve tipografi karşılaştırmalı gösterildi. Seçilen
+      palet: `#213448` / `#547792` / `#94B4C1` / `#EAE0CF` (serin/mavi tonları), tipografi:
+      sistem fontu. Tasarım dokümanı `docs/superpowers/specs/2026-07-06-visual-design-design.md`'ye
+      yazıldı ve onaylandı.
+- [x] Tüm `.css` dosyaları dolduruldu: `index.css` (renk değişkenleri + reset + temel
+      typography), `App.css` (`.app-main` — max-width 720px, ortalanmış layout),
+      `Navigation.css`, `Footer.css`, `PostCard.css`, `Home.css` (`.home-cta` buton stili),
+      `Posts.css`, `PostDetail.css`, `About.css`, `NotFound.css`. `App.jsx`'e route içeriğini
+      saran bir `<main className="app-main">` eklendi. Kullanıcının isteğiyle CSS için
+      önceden anlatım yapılmadı, doğrudan uygulandı (bkz. [[feedback_learning_mode]]).
+      `npm run build` hatasız geçti; tarayıcıda görsel doğrulama kullanıcıdan bekleniyor.
+
+- [x] Layout genişliği 720px'ten 960px'e çıkarıldı (`app-main`, `header`, `.footer`).
+- [x] `app-main`'in yatay padding'i 16px → 24px yapılarak `header`/`footer` ile hizalandı.
+- [x] `header` ve `.footer`'ın yatay padding'i tamamen kaldırıldı (`16px 24px` → `16px 0`) —
+      sebep: border-bottom/border-top, kutunun 960px kenarında duruyordu ama içerik
+      (padding yüzünden) daha dar bir alanda kalıyordu, bu da çizginin içerikten "daha
+      geniş/uzun" görünmesine yol açıyordu. Padding kaldırılınca çizgi ile içerik aynı
+      noktada başlayıp bitiyor. Footer'da metin `text-align:center` olduğu için bu aslında
+      zorunlu değildi (ortalı kısa metin + tam genişlik çizgi yaygın bir desendir) ama
+      kullanıcı tutarlılık için orada da kaldırılmasını istedi.
+
+- [x] Kullanıcı geri adım attı: "sadece soru sordum, yap demedim" uyarısı üzerine bir önceki
+      medya sorgusu değişikliği geri alındı (bkz. [[feedback_learning_mode]] — soru ile talimatı
+      ayırt etme konusunda önemli bir düzeltme).
+- [x] Son karar: `app-main`, `header`, `.footer`'ın hepsine eşit yatay padding (24px) geri
+      verildi. `header`'daki `border-bottom` ve `.footer`'daki `border-top` kaldırılıp yerine
+      `::after`/`::before` pseudo-element ile, `left:24px; right:24px` şeklinde padding'e eşit
+      miktarda içeriden başlayıp biten bir çizgi eklendi. Böylece çizgi artık kutunun tam
+      kenarında değil, içeriğin gerçek görsel sınırında duruyor. `npm run build` hatasız geçti.
+
+- [x] `header` ve `.footer`'daki çizgi (pseudo-element) kaldırıldı, yerine hafif bir arka
+      plan rengi eklendi (`rgba(148, 180, 193, 0.15)` — `--color-accent`'in yarı saydam
+      tonu) ve köşelere hafif yuvarlama (`border-radius`) verildi. `npm run build` hatasız
+      geçti.
+
+- [x] Aktif linkin altındaki çizgi (`border-bottom`) kaldırıldı — aktif sayfa artık sadece
+      renk + kalın yazı ile belli oluyor.
+- [x] `Footer`'daki `p`'nin `margin-bottom`'u sıfırlandı (global `p` stiline dokunulmadan,
+      sadece `.footer p` için).
+- [x] `Footer`'ın dikey padding'i 16px → 20px yapılarak `header` ile optik yükseklik farkı
+      giderildi (sebep: footer metni 13px, header'daki logo 18px — küçük font daha kısa
+      satır yüksekliği yaratıyordu, sabit `height` yerine padding artırılarak dengelendi).
+- [x] `Home`, `About`, `PostDetail` sayfalarına `text-align: center` eklendi (`NotFound`'da
+      zaten vardı); `Posts` (blog listesi) kasıtlı olarak sola dayalı bırakıldı.
+- [x] Blog kartları yeniden tasarlandı: `Posts.jsx`'te kartları saran bir `.post-grid`
+      (CSS Grid, `auto-fill, minmax(170px,1fr)`) eklendi, `PostCard.css`'te kart artık
+      `aspect-ratio: 2.5/3.5` (iskambil kağıdı oranı) ile dikey/dar, `flex-direction:column`
+      ve metin `-webkit-line-clamp:6` ile taşmayacak şekilde kırpılıyor, link `margin-top:auto`
+      ile kartın altına sabitleniyor. `npm run build` her adımda hatasız geçti.
+
+- [x] `PostCard`'a hover efekti eklendi — `transform: translateY(-6px)` + gölge belirginleşmesi,
+      `transition` ile yumuşak geçiş.
+- [x] `PostDetail`'de post içeriği (başlık/yazar/gövde) `.post-content` adında yeni bir `div`'e
+      sarıldı; hem bu hem de `.comments` artık kendi kartı (arka plan, `border-radius`, hafif
+      gölge, `padding:24px`) — aralarındaki `border-top` çizgisi kaldırıldı, ayrım artık iki
+      ayrı kart + boşlukla sağlanıyor.
+- [x] `PostDetail`'deki "Blog'a dön" linki birkaç iterasyondan geçti: önce `Home`'daki CTA
+      gibi dolgu (solid) buton yapıldı → sonra dolgu kaldırılıp `.post-content`/`.comments`
+      ile aynı hafif gölgeli beyaz kutu yapıldı → sonra hafif border eklendi → gölge kaldırıldı
+      → son karar: buton görünümünden tamamen çıkarılıp `Navigation` linkleri gibi sade bir
+      link yapıldı, başına `←` işareti eklendi (`Link`'in metni artık "← Blog'a dön").
+- [x] Yorumlarda son yorumun altındaki ayraç çizgisi (`border-bottom`) `.comment:last-child`
+      ile kaldırıldı; son yorumun içindeki `p`'nin `margin-bottom`'u da `.comment:last-child p`
+      ile sıfırlandı (padding-bottom değişikliği denenip geri alındı, sadece margin kaldı).
+      `npm run build` her adımda hatasız geçti.
+
 ## Sıradaki Adım
 
-Kullanıcı belirleyecek — muhtemel adaylar: CSS/görsel tasarım (Home, Navigation, Footer,
-PostCard, PostDetail için hâlâ boş `.css` dosyaları var), ya da yeni bir özellik.
+Kullanıcı tarayıcıda (masaüstü + mobil/dar pencere) genel görsel sonucu kontrol edecek.
+Mobilde kenar boşluğu hâlâ potansiyel bir konu (960px altında padding yeterli mi test
+edilmeli, henüz çözülmedi). Sorun yoksa commit/push yapılacak.

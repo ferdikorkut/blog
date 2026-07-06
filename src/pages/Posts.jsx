@@ -22,10 +22,12 @@ function Posts() {
     <div className="posts">
       <h1>Blog Yazıları</h1>
       <p className="post-count">Toplam {posts.length} yazı</p>
-      {posts.map((post) => (
-        <PostCard key={post.id} id={post.id} title={post.title} body={post.body} />
-      ))}
-      
+      <div className="post-grid">
+        {posts.map((post) => (
+          <PostCard key={post.id} id={post.id} title={post.title} body={post.body} />
+        ))}
+      </div>
+
     </div>
   )
 }

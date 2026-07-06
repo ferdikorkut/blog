@@ -1,0 +1,55 @@
+.back-link {
+  display: inline-block;
+  color: var(--color-secondary);
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+
+.back-link:hover {
+  color: var(--color-primary);
+}
+
+.post-content {
+  background: var(--color-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(33, 52, 72, 0.08);
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.post-author {
+  font-style: italic;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.comments {
+  background: var(--color-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(33, 52, 72, 0.08);
+  padding: 24px;
+}
+
+.comment {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-cream);
+}
+
+.comment:last-child {
+  border-bottom: none;
+}
+
+.comment:last-child p {
+  margin-bottom: 0;
+}
+
+.comment h3 {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+
+.comment p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}

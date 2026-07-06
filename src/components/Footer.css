@@ -1,0 +1,14 @@
+.footer {
+  max-width: 960px;
+  margin: 32px auto 0;
+  padding: 20px 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-secondary);
+  background: rgba(148, 180, 193, 0.15);
+  border-radius: 12px 12px 0 0;
+}
+
+.footer p {
+  margin-bottom: 0;
+}
