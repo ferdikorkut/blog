@@ -148,8 +148,25 @@ Yeni bir oturumda kaldığımız yerden devam etmek için önce bu dosyayı oku.
       ile sıfırlandı (padding-bottom değişikliği denenip geri alındı, sadece margin kaldı).
       `npm run build` her adımda hatasız geçti.
 
+- [x] Mobil hamburger menü eklendi — `Navigation.jsx`'e `useState` ile `isOpen` state'i
+      eklendi, `"☰"` yazan bir `.menu-toggle` butonu ile açılıp kapanıyor. Bir linke
+      tıklanınca menü otomatik kapanıyor (her `NavLink`'e `onClick={() => setIsOpen(false)}`).
+      `Navigation.css`'te `@media (max-width: 640px)` içinde: buton görünür, `.navigation`
+      varsayılan gizli, `.navigation.open` ile `display:flex; flex-direction:column` olup
+      dikey açılıyor. Masaüstünde (640px üstü) davranış hiç değişmedi. `npm run build`
+      hatasız geçti.
+
+- [x] Hamburger menü açıldığında linkler ortalandı (`.navigation`'a mobil medya sorgusu
+      içinde `align-items: center` eklendi).
+- [x] Kullanıcıyla `className={isOpen ? 'navigation open' : ...}` + `.navigation.open`
+      birleşik seçici konusu ayrıntılı konuşuldu: HTML `class` attribute'unun boşlukla
+      ayrılmış bir liste olduğu, CSS'te class isimlerinin (CSS Modules kullanılmadığı için)
+      global olduğu, bu yüzden genel isimlerde (`open` gibi) çakışma riski olduğu, ve
+      `.navigation.open` (birleşik seçici) ile `nav-open` (tek ama özel isim) gibi
+      alternatiflerin ikisinin de geçerli çözümler olduğu netleştirildi.
+
 ## Sıradaki Adım
 
-Kullanıcı tarayıcıda (masaüstü + mobil/dar pencere) genel görsel sonucu kontrol edecek.
-Mobilde kenar boşluğu hâlâ potansiyel bir konu (960px altında padding yeterli mi test
-edilmeli, henüz çözülmedi). Sorun yoksa commit/push yapılacak.
+Kullanıcı tarayıcıda (masaüstü + mobil/dar pencere, özellikle hamburger menü) genel görsel
+sonucu kontrol edecek. 960px altında (ama 640px üstünde) yatay padding hâlâ potansiyel bir
+konu, henüz çözülmedi. Sorun yoksa commit/push yapılacak.
